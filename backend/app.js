@@ -22,6 +22,17 @@ app.get("/", (req, res) => {
     });
 });
 
+app.get("/api/config", (req, res) => {
+    res.json({
+        app_name: process.env.APP_NAME || "Simple Task Manager",
+        app_version: process.env.APP_VERSION || "1.0.0",
+        app_env: process.env.APP_ENV || "development",
+        app_debug: process.env.APP_DEBUG === "true"
+    });
+});
+
+
+
 
 app.get("/api/tasks", (req, res) => res.json(tasks));
 app.get("/health", (req, res) => {
