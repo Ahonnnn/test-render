@@ -12,15 +12,17 @@ const tasks = [
 
 app.get("/", (req, res) => {
     res.json({
-        app: "Simple Task Manager API",
+        app: process.env.APP_NAME || "Simple Task Manager API",
         developer: "Phiong Herson",
         role: "Back-End Developer",
-        version: "2.0.0",
-        status: "Running",
-        message: "Auto Deploy Berhasil"
-
+        version: process.env.APP_VERSION || "1.0.0",
+        environment: process.env.APP_ENV || "development",
+        debug: process.env.APP_DEBUG === "true",
+        status: "Running"
     });
 });
+
+
 app.get("/api/tasks", (req, res) => res.json(tasks));
 app.get("/health", (req, res) => {
     res.status(200).json({ status: "healthy" });
