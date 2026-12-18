@@ -15,8 +15,10 @@ app.get("/", (req, res) => {
         app: "Simple Task Manager API",
         developer: "Phiong Herson",
         role: "Back-End Developer",
-        version: "1.0.0",
-        status: "Running"
+        version: "2.0.0",
+        status: "Running",
+        message: "Auto Deploy Berhasil"
+
     });
 });
 app.get("/api/tasks", (req, res) => res.json(tasks));
